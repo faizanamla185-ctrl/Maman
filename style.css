@@ -1,0 +1,48 @@
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  min-height: 100vh;
+  font-family: system-ui, sans-serif;
+  text-align: center;
+  color: #fff;
+  background: linear-gradient(135deg, #ff7a18, #af002d, #319197);
+  background-size: 300% 300%;
+  animation: flow 12s ease infinite alternate;
+}
+@keyframes flow { to { background-position: 100% 100%; } }
+@keyframes pop { from { transform: scale(0.3); } }
+
+main { max-width: 420px; margin: 0 auto; padding: 14px; }
+.screen { display: flex; flex-direction: column; gap: 10px; animation: pop 0.25s; }
+.hidden { display: none !important; }
+h1 { font-size: 64px; letter-spacing: 4px; text-shadow: 0 5px 0 #0005; }
+h2 { font-size: 40px; }
+
+.card {
+  display: flex; flex-direction: column; gap: 8px;
+  background: #0004; border-radius: 18px; padding: 12px;
+}
+input, button {
+  width: 100%; border: 0; border-radius: 14px; padding: 14px;
+  font: inherit; font-size: 18px; text-align: center;
+}
+button { background: #ffd23f; color: #3b0a1a; font-weight: 800; cursor: pointer; touch-action: manipulation; }
+button:active { transform: scale(0.96); }
+button:disabled { opacity: 0.5; }
+button.alt { background: #2ee6c5; }
+button.ghost { background: transparent; color: #fff; border: 2px solid #fff8; }
+.code { font-size: 38px; letter-spacing: 8px; }
+
+.player { font-size: 18px; }
+.scores { display: flex; gap: 10px; }
+.scores .card { flex: 1; gap: 2px; }
+.scores .me { outline: 3px solid #ffd23f; }
+#timer { font-size: 36px; font-weight: 800; }
+#status { min-height: 24px; font-weight: 800; }
+
+#board { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+.tile { aspect-ratio: 1; padding: 0; font-size: 40px; background: #fff3; }
+.tile span { display: block; animation: pop 0.15s; }
+.tile.mine { background: #ffd23f; }
+.tile.theirs { background: #2ee6c5; }
+
+#notice { background: #7a0019; padding: 10px; font-weight: 800; }

@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MAMAN</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="notice" class="hidden"></div>
+  <main>
+    <!-- 1. Main screen -->
+    <section id="home" class="screen">
+      <h1>MAMAN</h1>
+      <div class="card">
+        <input id="nameInput" maxlength="12" placeholder="Your name" autocomplete="nickname">
+        <button id="createBtn">Create Room</button>
+        <input id="codeInput" maxlength="4" inputmode="numeric" placeholder="4-digit Room Code" autocomplete="off">
+        <button id="joinBtn" class="alt">Join Room</button>
+      </div>
+      <div class="card help">
+        <b>How to play</b>
+        <p>Tap sweets before your friend does.<br>
+        🟡 Ladoo +1 &nbsp; 🌟 Golden +3 &nbsp; 🌶️ Chilli −2<br>
+        Each round lasts 20 seconds. Win 3 rounds to win.</p>
+      </div>
+    </section>
+
+    <!-- 2. Lobby -->
+    <section id="lobby" class="screen hidden">
+      <p>Room Code (tap to copy)</p>
+      <button id="roomCode" class="code"></button>
+      <button id="inviteBtn" class="alt">📤 Invite link bhejo</button>
+      <div class="card player" id="lobby0"></div>
+      <div class="card player" id="lobby1"></div>
+      <p id="waiting"></p>
+      <button id="startBtn">Start Game</button>
+      <button class="ghost leave">Leave Room</button>
+    </section>
+
+    <!-- 3. Game -->
+    <section id="game" class="screen hidden">
+      <div id="timer"></div>
+      <div class="scores">
+        <div class="card" id="score0"></div>
+        <div class="card" id="score1"></div>
+      </div>
+      <p id="status"></p>
+      <div id="board"></div>
+      <button class="ghost leave">Leave Room</button>
+    </section>
+
+    <!-- 4. Result -->
+    <section id="result" class="screen hidden">
+      <h2 id="headline"></h2>
+      <div class="card" id="summary"></div>
+      <button id="againBtn">Play Again</button>
+      <button id="lobbyBtn" class="alt">Back to Lobby</button>
+      <button class="ghost leave">Leave Room</button>
+    </section>
+  </main>
+
+  <!-- Socket.IO serves this file automatically -->
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
